@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { parseDuration, normalizeTime } from "../lib/duration";
-import { Plus, ShieldCheck, Pencil } from "lucide-react";
+import { Plus, TriangleAlert, Pencil } from "lucide-react";
+import { findOverlaps } from "../lib/overlaps";
 import type { Data } from "../types";
 import type { ActivityForm as FormState } from "../hooks/useActivityForm";
 import "./ActivityForm.css";
@@ -16,6 +17,7 @@ export function ActivityForm({
 }) {
   const { form, defaults, project: p, saving, changeTime, changeHours } = state;
   const formID = form.values.id;
+  const overlaps = findOverlaps(form.values, data.entries);
 
   useEffect(() => {
 		function submitShortcut(event: KeyboardEvent) {
@@ -119,6 +121,23 @@ export function ActivityForm({
                 : "2:30 = 2,5 hours"}
             </small>
           </label>
+        </div>
+
+        <div aria-live="polite">
+          {overlaps.length > 0 && (
+            <div className="overlap-warning" role="status">
+              <strong><TriangleAlert size={15} /> Time overlaps with {overlaps.length === 1 ? "another activity" : `${overlaps.length} activities`}</strong>
+              <ul>
+                {overlaps.map((entry) => (
+                  <li key={entry.id}>
+                    {entry.description} · {entry.date} · {entry.startTime}–{entry.endTime}
+                    {entry.endTime! < entry.startTime! ? " (+1 day)" : ""}
+                  </li>
+                ))}
+              </ul>
+              <small>You can still save this activity.</small>
+            </div>
+          )}
         </div>
 
         <div className="form-grid form-grid-three">

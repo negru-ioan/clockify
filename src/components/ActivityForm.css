@@ -10,3 +10,26 @@
   color: #9395a5;
   line-height: 1.5;
 }
+
+.overlap-warning {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #725733;
+  border-radius: 7px;
+  background: #30271c;
+  color: #edc285;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.overlap-warning strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.overlap-warning ul {
+  padding-left: 20px;
+  line-height: 1.7;
+  margin: 8px 0;
+}

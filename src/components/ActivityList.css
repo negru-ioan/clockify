@@ -247,3 +247,17 @@
 .activity {
   scroll-margin-top: 20px;
 }
+
+.entry-overlap {
+  margin-top: 7px;
+  color: #edc285;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.entry-overlap summary {
+  cursor: pointer;
+}
+.entry-overlap ul {
+  padding-left: 18px;
+  line-height: 1.7;
+}

@@ -10,6 +10,7 @@ import {
 import type { Entry } from "../types";
 import { today, fmt, dateLabel } from "../lib/dates";
 import "./ActivityList.css";
+import { findOverlaps } from "../lib/overlaps";
 type Props = {
   entries: Entry[];
   report?: boolean;
@@ -152,6 +153,16 @@ export function ActivityList({
                   />
                   <div className="row-text">
                     <strong>{e.description}</strong>
+                    {findOverlaps(e, entries).length > 0 && (
+                      <details className="entry-overlap">
+                        <summary>Time overlap</summary>
+                        <ul>
+                          {findOverlaps(e, entries).map((other) => (
+                            <li key={other.id}>{other.description} · {other.date} · {other.startTime}–{other.endTime}{other.endTime! < other.startTime! ? " (+1 day)" : ""}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
                     <div>
                       <span className="project-dot" />
                       {e.projectName}
