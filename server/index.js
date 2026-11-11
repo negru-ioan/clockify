@@ -50,6 +50,13 @@ app.post("/api/profile", (req, res) => {
 	db.prepare("UPDATE settings SET value=? WHERE key='userName'").run(name.trim());
 	res.json({ ok: true });
 });
+app.get("/api/metrics", (_, res) => {
+	const rows = entries();
+	const totalHours = rows.reduce((sum, e) => sum + e.hours, 0);
+	const totalDays = new Set(rows.map((e) => e.date)).size;
+	const todaysHours = rows.filter((e) => e.date === new Date().toISOString().slice(0, 10)).reduce((sum, e) => sum + e.hours, 0);
+	res.json({ totalHours, totalDays, todaysHours });
+});
 app.get("/api/data", (_, res) =>
 	res.json({
 		userName: userName(),
