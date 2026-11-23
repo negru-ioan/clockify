@@ -75,6 +75,7 @@ export function ActivityList({
     dayColors.set(day, groups);
   });
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const totalHours = filtered.reduce((sum, entry) => sum + entry.hours, 0);
   const currentPage = Math.min(page, pageCount);
   const start = (currentPage - 1) * pageSize;
   const visible = filtered.slice(start, start + pageSize);
@@ -89,6 +90,9 @@ export function ActivityList({
         <div>
           <h2>{report ? "All activities" : "Your activities"}</h2>
           <span>{filtered.length} activities</span>
+          <span aria-live="polite">
+            {fmt(totalHours)} hours {search ? "matching search" : "total"}
+          </span>
         </div>
         <div className="search">
           <Search size={16} />
