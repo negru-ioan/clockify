@@ -46,6 +46,7 @@ test("entry CRUD, associations, period filtering and encrypted template export",
 		const sheet = wb.sheet("Report");
 		assert.equal(sheet.cell("A2").value(), "OVERX_Vendite");
 		assert.equal(sheet.cell("D2").value(), "John Doe");
+		assert.equal(sheet.column("D").hidden(), true);
 		assert.equal(sheet.cell("G2").value(), 3.25);
 		assert.equal(typeof sheet.cell("F2").value(), "number");
 		assert.equal(sheet.cell("A4").value(), undefined);
@@ -58,6 +59,7 @@ test("entry CRUD, associations, period filtering and encrypted template export",
         assert.equal(plainResponse.status,200);
         const plain = await XlsxPopulate.fromDataAsync(Buffer.from(await plainResponse.arrayBuffer()));
         const exported = plain.sheet("Report").range("A2:G4").value();
+        assert.equal(plain.sheet("Report").column("D").hidden(),true);
         assert.equal(exported.length,3);
         assert.equal(exported[0][6],4.75);
         assert.notEqual(exported[0][5],exported[2][5]);

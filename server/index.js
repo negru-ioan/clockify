@@ -145,6 +145,8 @@ app.post("/api/export", async (req, res, next) => {
 		const wb = await XlsxPopulate.fromFileAsync(path.join(root, "template.xlsx"));
 		const sheet = wb.sheet("Report");
 		if (!sheet) return res.status(400).json({ error: 'The template must contain a "Report" sheet.' });
+		// Keep the template layout while disabling the name column in exports.
+		sheet.column("D").hidden(true);
 		// Keep the template header; discard old examples and their inherited styles.
 		const lastRow = Math.max(sheet.usedRange()?.endCell().rowNumber() || 1, rows.length + 1);
 		sheet.range(`A2:G${lastRow}`).clear();
